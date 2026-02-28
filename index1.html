@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Share Button CSS Only</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #7fbfff; /* Skyblue se thoda dark */
+    font-family: Arial, sans-serif;
+  }
+
+  .share-container {
+    position: relative;
+  }
+
+  /* Hidden checkbox */
+  #toggle {
+    display: none;
+  }
+
+  .share-btn {
+    padding: 12px 24px;
+    background-color: white;
+    color: #007bff; /* Blue text */
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    display: inline-block;
+    text-align: center;
+  }
+
+  /* Change text when checkbox is checked */
+  #toggle:checked + .share-btn::after {
+    content: "Cancel";
+  }
+
+  /* Default button text */
+  .share-btn::after {
+    content: "Share";
+  }
+
+  .social-menu {
+    position: absolute;
+    top: 60px; /* Button ke niche menu */
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    padding: 10px 15px;
+    display: none;
+    flex-direction: row;
+    gap: 10px;
+  }
+
+  /* Show menu when checkbox is checked */
+  #toggle:checked ~ .social-menu {
+    display: flex;
+  }
+
+  .social-menu img {
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+
+  .social-menu img:hover {
+    transform: scale(1.2);
+  }
+</style>
+</head>
+<body>
+
+<div class="share-container">
+  <input type="checkbox" id="toggle">
+  <label class="share-btn" for="toggle"></label>
+
+  <div class="social-menu">
+    <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram">
+    <img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png" alt="YouTube">
+    <img src="https://cdn-icons-png.flaticon.com/512/733/733579.png" alt="Twitter">
+    <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook">
+  </div>
+</div>
+
+</body>
+</html>

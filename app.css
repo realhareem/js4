@@ -1,0 +1,9 @@
+body{
+    background-color: black;
+}
+
+ a{
+    margin: 40px;
+    color: white;
+    text-decoration: none;
+}
